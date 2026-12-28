@@ -1,17 +1,33 @@
-details summary {
-  cursor: pointer;
-  color: $blue;
+details {
+  margin: 0 0 1rem;            // replaces the trailing <p></p>
+  padding: 0.6rem 0.9rem;
+  background-color: $grey-3;
+  border: 1px solid $grey-2;
+  border-radius: 4px;
 
-  &:hover {
-    text-decoration: underline;
+  summary {
+    cursor: pointer;
+    color: $blue;
+    font-family: $sans-serif;
+    font-weight: 600;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  &[open] summary {
+    color: $default-color;
+    margin-bottom: 0.6rem;     // replaces the inner <p> spacing hack
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid $grey-2;
+
+    &:hover {
+      text-decoration: none;
+    }
+  }
+
+  > :last-child {
+    margin-bottom: 0;          // keeps bottom padding even for <p> or <pre>
   }
 }
-
-details[open] summary {
-  color: $default-color;
-
-  &:hover {
-    text-decoration: none;
-  }
-}
-
