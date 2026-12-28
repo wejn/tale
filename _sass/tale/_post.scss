@@ -51,6 +51,8 @@
   }
 
   img:not(.emoji) {
+    border: 1px solid $grey-2;
+    border-radius: 6px;
     filter: var(--img-filter, none);
   }
 
