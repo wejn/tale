@@ -70,7 +70,7 @@
             div.show();
 
             const position = sup.offset();
-            const minh = prev ? prev.position().top + prev.outerHeight() + 5 : 0;
+            const minh = prev ? prev.position().top + prev.outerHeight() + 8 : 0;
 
             div.css({
                 "position": "absolute",
