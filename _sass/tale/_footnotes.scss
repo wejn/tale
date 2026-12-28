@@ -10,3 +10,30 @@
     }
   }
 }
+
+sup[role="doc-noteref"],
+sup.footnote-ref {
+  line-height: 0; // stops superscripts from making uneven line spacing
+
+  a {
+    display: inline-block;
+    font-family: $sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    line-height: 1;
+    padding: 0.15em 0.35em;
+    margin-left: 0.15em;
+    border-radius: 3px;
+    background-color: $grey-3;
+    border: 1px solid $grey-2;
+    color: $blue;
+    text-decoration: none;
+
+    &:hover {
+      background-color: $highlight-color;
+      border-color: $highlight-color;
+      color: $white;
+      text-decoration: none;
+    }
+  }
+}
