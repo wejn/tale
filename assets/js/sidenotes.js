@@ -11,6 +11,9 @@
  * ---
  *
  *  Changelog:
+ *  - 2026-12-28, Gemini (obo Michal Jirku)
+ *    - use ResizeObserver
+ *    - improve margin (width) calculation so the horiz scrollbar stops showing
  *  - 2020-12-26, Michal Jirku
  *    - switch to resizing (rather than removing and re-initializing)
  *    - run resize triggers via setInterval and from resize/font hooks
@@ -26,98 +29,92 @@
  *
  */
 (function () {
+    const MIN_WIDTH = 160;   // below this, hide sidenotes & show bottom footnotes
+    const MAX_WIDTH = 320;   // cap width on ultrawide monitors
+    const MARGIN_LEFT = 20;  // matches .sidenote margin-left in _sidenote.scss
+    const RIGHT_GUTTER = 16; // breathing room from viewport right edge
+
+    function getRightSpace() {
+        const $main = $("main");
+        const mainRight = $main.offset().left + $main.outerWidth();
+        return {
+            mainRight: mainRight,
+            avail: document.documentElement.clientWidth - mainRight - MARGIN_LEFT - RIGHT_GUTTER,
+        };
+    }
+
     function showSidenote(index, sup, fnli, prev) {
-        // construct sidenote div
-        let content = fnli.eq(index).html();
-        let div = $(document.createElement("div"));
-        div.html("<span class=\"sidenote-header\">" + (index+1) + ". </span>" + content);
+        const content = fnli.eq(index).html();
+        const div = $(document.createElement("div"));
+        div.html('<span class="sidenote-header">' + (index + 1) + ". </span>" + content);
         div.addClass("sidenote");
 
-        let sizeit = function() {
-            let ww = $("main").outerWidth() + $("main").offset().left;
-            let position = sup.offset();
-            let minh = 0;
-            if (prev != null) {
-                minh = prev.position().top + prev.height() + 5;
+        sup.hover(function () {
+            div.addClass("sidenote-hover");
+        }, function () {
+            div.removeClass("sidenote-hover");
+        });
+
+        const sizeit = function () {
+            const { mainRight, avail } = getRightSpace();
+            if (avail < MIN_WIDTH) {
+                div.hide();
+                return;
             }
+            div.show();
+
+            const position = sup.offset();
+            const minh = prev ? prev.position().top + prev.outerHeight() + 5 : 0;
 
             div.css({
                 "position": "absolute",
-                "left": ww,
-                "top": minh > position["top"] ? minh : position["top"],
-                "min-width": ww > 420 ? ww/4 : ww/3,
-                "max-width": ww/3,
+                "left": mainRight,
+                "top": Math.max(minh, position.top),
+                "width": Math.min(avail, MAX_WIDTH),
             });
-
-            if (ww > 420) {
-                if (div.hasClass("sidenote-perma-hover")) {
-                    div.removeClass("sidenote-hover");
-                    div.removeClass("sidenote-perma-hover");
-                }
-                sup.hover(function() {
-                    div.addClass("sidenote-hover");
-                }, function () {
-                    div.removeClass("sidenote-hover");
-                });
-            } else {
-                div.addClass("sidenote-hover");
-                div.addClass("sidenote-perma-hover");
-            }
-
         };
 
-        sizeit();
-
-        div.data("sizing-func", sizeit); // called from hooks
-        setInterval(sizeit, 3000); // last resort, but also fix for dynamic pages
-
         $(document.body).append(div);
-
+        div.data("sizing-func", sizeit);
         return div;
     }
 
-    $(window).on("load", function() {
-        let fnli = $(".footnotes").find("ol li");
+    $(window).on("load", function () {
+        const fnli = $(".footnotes").find("ol li");
 
-        // Load sidenotes
         let prev = null;
         // kramdown
-        $("sup[role='doc-noteref']").each(function(index, el) {
+        $("sup[role='doc-noteref']").each(function (index, el) {
             prev = showSidenote(el.textContent - 1, $(this), fnli, prev);
         });
         // commonmark
-        $("sup[class='footnote-ref']").each(function(index, el) {
+        $("sup[class='footnote-ref']").each(function (index, el) {
             prev = showSidenote(el.textContent - 1, $(this), fnli, prev);
         });
 
-
-        // Helper functions
-        let hideNotes = function() {
-            const ww = $("main").outerWidth() + $("main").offset().left;
-            if (ww > 420) {
+        const updateNotes = function () {
+            const { avail } = getRightSpace();
+            if (avail >= MIN_WIDTH) {
                 $(".footnotes").hide();
             } else {
                 $(".footnotes").show();
             }
-        };
-
-        let resizeNotes = function() {
-            $(".sidenote").each(function(index, el) {
+            $(".sidenote").each(function () {
                 $(this).data("sizing-func")();
             });
         };
 
-        // Run + bind them to triggers
-        hideNotes();
+        updateNotes();
+        $(window).resize(updateNotes);
 
-        $(window).resize(function() {
-            hideNotes();
-            resizeNotes();
-        });
+        if (window.ResizeObserver) {
+            new ResizeObserver(updateNotes).observe(document.querySelector("main"));
+        } else {
+            setInterval(updateNotes, 3000);
+        }
 
-        document.fonts.onloadingdone = function(fss) {
-            resizeNotes();
-        };
+        if (document.fonts) {
+            document.fonts.onloadingdone = updateNotes;
+        }
     });
-
 })();
