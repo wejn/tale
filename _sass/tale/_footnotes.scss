@@ -1,12 +1,21 @@
-.footnotes { 
+.footnotes {
   border-top: .5px solid $grey-2;
   font-size: 80%;
 
   li {
-    padding: 0 1em 0 0;
+    border-left: 3px solid transparent;
+    border-radius: 0 4px 4px 0;
+    padding: 0.2em 1em 0.2em 0.5em;
+    scroll-margin-top: 1.5rem;
+    @include transition(background-color 0.2s ease, border-color 0.2s ease);
 
     p {
       margin-bottom: 0;
+    }
+
+    &:target {
+      background-color: color-mix(in srgb, var(--color-highlight) 12%, transparent);
+      border-left-color: $highlight-color;
     }
   }
 }
@@ -14,6 +23,7 @@
 sup[role="doc-noteref"],
 sup.footnote-ref {
   line-height: 0; // stops superscripts from making uneven line spacing
+  scroll-margin-top: 2rem;
 
   a {
     display: inline-block;
@@ -28,12 +38,16 @@ sup.footnote-ref {
     border: 1px solid $grey-2;
     color: $blue;
     text-decoration: none;
+    scroll-margin-top: 2rem;
+  }
 
-    &:hover {
-      background-color: $highlight-color;
-      border-color: $highlight-color;
-      color: var(--color-on-highlight);
-      text-decoration: none;
-    }
+  // Covers both kramdown (<sup id="fnref:1">) and commonmark (<a id="fnref1">)
+  a:hover,
+  a:target,
+  &:target a {
+    background-color: $highlight-color;
+    border-color: $highlight-color;
+    color: var(--color-on-highlight);
+    text-decoration: none;
   }
 }

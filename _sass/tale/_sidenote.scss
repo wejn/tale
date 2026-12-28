@@ -32,4 +32,20 @@
   .footnote-backref {
     display: none;
   }
+
+  /* hashmark handling */
+  &-hover,
+  &-active {
+    color: $highlight-color;
+    border-color: $highlight-color;
+  }
+
+  &-active {
+    background-color: color-mix(in srgb, var(--color-highlight) 10%, transparent);
+    border-left-width: 2px;
+    border-radius: 0 4px 4px 0;
+    padding-top: 0.25em;
+    padding-bottom: 0.25em;
+    padding-right: 0.5em;
+  }
 }

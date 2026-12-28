@@ -14,6 +14,7 @@
  *  - 2026-12-28, Gemini (obo Michal Jirku)
  *    - use ResizeObserver
  *    - improve margin (width) calculation so the horiz scrollbar stops showing
+ *    - sidenote / footnote hashchange handling
  *  - 2020-12-26, Michal Jirku
  *    - switch to resizing (rather than removing and re-initializing)
  *    - run resize triggers via setInterval and from resize/font hooks
@@ -48,6 +49,11 @@
         const div = $(document.createElement("div"));
         div.html('<span class="sidenote-header">' + (index + 1) + ". </span>" + content);
         div.addClass("sidenote");
+
+        const link = sup.find("a")[0];
+        if (link && link.hash) {
+            div.data("fn-hash", link.hash);
+        }
 
         sup.hover(function () {
             div.addClass("sidenote-hover");
@@ -116,5 +122,17 @@
         if (document.fonts) {
             document.fonts.onloadingdone = updateNotes;
         }
+
+        // Hash handling
+        const syncTarget = function () {
+            const hash = window.location.hash;
+            $(".sidenote").each(function () {
+                const $s = $(this);
+                $s.toggleClass("sidenote-active", !!hash && $s.data("fn-hash") === hash);
+            });
+        };
+
+        syncTarget();
+        $(window).on("hashchange", syncTarget);
     });
 })();
