@@ -1,15 +1,15 @@
-// Colors
-$default-color: #111 !default;
-$default-shade: #333 !default;
-$default-tint: #aaa !default;
-$grey-1: #979797 !default;
-$grey-2: #e5e5e5 !default;
-$grey-3: #f9f9f9 !default;
-$white: #fff !default;
-$blue: #5ae !default;
-$shadow-color: rgba(0, 0, 0, .2) !default;
-$code-color: #b67 !default;
-$highlight-color: #f80 !default;
+// Colors (aliased to semantic CSS custom properties defined in _themes.scss)
+$default-color: var(--color-text) !default;
+$default-shade: var(--color-heading) !default;
+$default-tint: var(--color-muted) !default;
+$grey-1: var(--color-border-strong) !default;
+$grey-2: var(--color-border) !default;
+$grey-3: var(--color-surface) !default;
+$white: var(--color-bg) !default;
+$blue: var(--color-accent) !default;
+$shadow-color: var(--color-shadow) !default;
+$code-color: var(--color-code-text) !default;
+$highlight-color: var(--color-highlight) !default;
 
 // Fonts
 $serif-primary: 'Merriweather', 'Georgia', 'Times New Roman', Times, serif !default;

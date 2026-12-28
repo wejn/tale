@@ -5,6 +5,7 @@
 
 html,
 body {
+  background-color: var(--color-bg);
   color: $default-color;
   margin: 0;
   padding: 0;
@@ -41,8 +42,8 @@ a {
 }
 
 blockquote {
-  border-left: .25rem solid $grey-2;
-  color: $grey-1;
+  border-left: .25rem solid var(--color-blockquote-border);
+  color: var(--color-blockquote);
   margin: .8rem 0;
   padding: .5rem 1rem;
 

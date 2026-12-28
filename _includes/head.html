@@ -4,10 +4,21 @@
 
   {% seo %}
 
+  <!-- Theme (before CSS to prevent flash of wrong theme) -->
+  <script>
+    (function() {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+
   <!-- CSS -->
   <link rel="stylesheet" href="{{ "/assets/main.css" | relative_url }}">
 
   <!-- scripts -->
+  <script src="{{ "/assets/js/theme.js" | relative_url }}" defer></script>
   <script src="{{ "/assets/js/jquery.min.js" | relative_url }}"></script>
   <script src="{{ "/assets/js/sidenotes.js" | relative_url }}"></script>
 {% if page.include_stl_viewer_js -%}

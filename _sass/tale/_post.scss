@@ -50,6 +50,10 @@
     margin: 0 auto 0.5rem;
   }
 
+  img:not(.emoji) {
+    filter: var(--img-filter, none);
+  }
+
   img + em, div.svg-img + em {
     color: $default-tint;
     display: block;
@@ -70,5 +74,36 @@
     vertical-align: text-top;
     padding: 0;
     margin: 0;
+  }
+}
+
+div.svg-img svg {
+  // Strip Graphviz's opaque white canvas so any theme background shows through
+  .graph > polygon:first-of-type[fill="white"],
+  .graph > polygon:first-of-type[fill="#ffffff"],
+  .graph > polygon:first-of-type[fill="#fff"] {
+    fill: transparent;
+  }
+
+  // Remap default-black text (node/edge labels, titles) to theme text,
+  // preserving any explicitly colored fontcolor="..." labels
+  text:not([fill]),
+  text[fill="black"],
+  text[fill="#000000"],
+  text[fill="#000"] {
+    fill: var(--color-text);
+  }
+
+  // Remap default-black strokes & arrowheads (for graphs without custom colors)
+  [stroke="black"],
+  [stroke="#000000"],
+  [stroke="#000"] {
+    stroke: var(--color-text);
+  }
+
+  [fill="black"],
+  [fill="#000000"],
+  [fill="#000"] {
+    fill: var(--color-text);
   }
 }

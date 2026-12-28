@@ -1,0 +1,157 @@
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  // Core palette
+  --color-bg: #fff;
+  --color-surface: #f9f9f9;
+  --color-text: #111;
+  --color-heading: #333;
+  --color-muted: #aaa;
+  --color-border: #e5e5e5;
+  --color-border-strong: #979797;
+  --color-accent: #5ae;
+  --color-highlight: #f80;
+  --color-on-highlight: #fff;
+  --color-code-text: #b67;
+  --color-tag-bg: rgba(0, 0, 0, 0.05);
+  --color-tag-bg-hover: rgba(0, 0, 0, 0.1);
+  --color-shadow: rgba(0, 0, 0, 0.2);
+  --color-blockquote: #666;
+  --color-blockquote-border: #e5e5e5;
+
+  // Media and UI state
+  --img-filter: none;
+  --icon-sun-display: none;
+  --icon-moon-display: block;
+
+  // Syntax highlighting
+  --syn-hll-bg: #ffc;
+  --syn-comment: #999;
+  --syn-comment-ml: #09f;
+  --syn-comment-preproc: #099;
+  --syn-error: #a00;
+  --syn-error-bg: #faa;
+  --syn-keyword: #069;
+  --syn-operator: #555;
+  --syn-operator-word: #000;
+  --syn-type: #078;
+  --syn-number: #f60;
+  --syn-string: #d44950;
+  --syn-string-alt: #c30;
+  --syn-string-interp: #a00;
+  --syn-regex: #3aa;
+  --syn-symbol: #fc3;
+  --syn-attr: #4f9fcf;
+  --syn-builtin: #366;
+  --syn-class: #0a8;
+  --syn-constant: #360;
+  --syn-decorator: #99f;
+  --syn-exception: #c00;
+  --syn-func: #c0f;
+  --syn-namespace: #0cf;
+  --syn-tag: #2f6f9f;
+  --syn-var: #033;
+  --syn-heading: #030;
+  --syn-prompt: #009;
+  --syn-output: #aaa;
+  --syn-traceback: #9c6;
+  --syn-whitespace: #bbb;
+  --syn-diff-add-bg: #cfc;
+  --syn-diff-add-border: #0c0;
+  --syn-diff-del-bg: #fcc;
+  --syn-diff-del-border: #c00;
+  --syn-generic-err: #f00;
+}
+
+@mixin dark-theme {
+  color-scheme: dark;
+
+  // Core palette
+  --color-bg: #15171a;
+  --color-surface: #1f2329;
+  --color-text: #dde1e6;
+  --color-heading: #f4f6f8;
+  --color-muted: #8e96a3;
+  --color-border: #2e343e;
+  --color-border-strong: #4a5362;
+  --color-accent: #6cb4ff;
+  --color-highlight: #ff9d2e;
+  --color-on-highlight: #15171a;
+  --color-code-text: #e88ca5;
+  --color-tag-bg: rgba(255, 255, 255, 0.08);
+  --color-tag-bg-hover: rgba(255, 255, 255, 0.15);
+  --color-shadow: rgba(0, 0, 0, 0.5);
+  --color-blockquote: #a6aebc;      // ~7.7:1 contrast on #15171a
+  --color-blockquote-border: #3d4552;
+
+  // Media and UI state
+  --img-filter: brightness(0.92);
+  --icon-sun-display: block;
+  --icon-moon-display: none;
+
+  // Syntax highlighting
+  --syn-hll-bg: rgba(255, 213, 79, 0.18);
+  --syn-comment: #7f8a99;
+  --syn-comment-ml: #79c0ff;
+  --syn-comment-preproc: #56d4dd;
+  --syn-error: #ff7b72;
+  --syn-error-bg: rgba(248, 81, 73, 0.2);
+  --syn-keyword: #79c0ff;
+  --syn-operator: #c9d1d9;
+  --syn-operator-word: #ff7b72;
+  --syn-type: #7ee787;
+  --syn-number: #f2cc60;
+  --syn-string: #ffa198;
+  --syn-string-alt: #a5d6ff;
+  --syn-string-interp: #ff7b72;
+  --syn-regex: #7ee787;
+  --syn-symbol: #f2cc60;
+  --syn-attr: #79c0ff;
+  --syn-builtin: #7ee787;
+  --syn-class: #ffa657;
+  --syn-constant: #f2cc60;
+  --syn-decorator: #d2a8ff;
+  --syn-exception: #ff7b72;
+  --syn-func: #d2a8ff;
+  --syn-namespace: #79c0ff;
+  --syn-tag: #7ee787;
+  --syn-var: #ffa657;
+  --syn-heading: #79c0ff;
+  --syn-prompt: #79c0ff;
+  --syn-output: #8e96a3;
+  --syn-traceback: #a5d6ff;
+  --syn-whitespace: #4a5362;
+  --syn-diff-add-bg: rgba(46, 160, 67, 0.25);
+  --syn-diff-add-border: #3fb950;
+  --syn-diff-del-bg: rgba(248, 81, 73, 0.25);
+  --syn-diff-del-border: #f85149;
+  --syn-generic-err: #ff7b72;
+}
+
+// Use :not([data-theme]) so custom named themes (e.g. [data-theme="sepia"])
+// are not overridden when the OS prefers dark mode.
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    @include dark-theme;
+  }
+}
+
+[data-theme="dark"] {
+  @include dark-theme;
+}
+
+/*
+ * To re-theme the site later, override the tokens in :root / dark-theme above,
+ * or define a new named scheme and set document.documentElement.dataset.theme:
+ *
+ *   [data-theme="sepia"] {
+ *     color-scheme: light;
+ *     --color-bg: #f4ecd8;
+ *     --color-surface: #ebe1c8;
+ *     --color-text: #433422;
+ *     --color-heading: #2c2115;
+ *     --color-accent: #1d6b8a;
+ *     ...
+ *   }
+ */

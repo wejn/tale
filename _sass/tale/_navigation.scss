@@ -3,3 +3,28 @@
   margin: 0;
   vertical-align: middle;
 }
+
+.theme-toggle {
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+  padding: 0;
+  vertical-align: middle;
+
+  svg {
+    height: 1.05rem;
+    width: 1.05rem;
+  }
+
+  .icon-sun {
+    display: var(--icon-sun-display);
+  }
+
+  .icon-moon {
+    display: var(--icon-moon-display);
+  }
+}

@@ -93,6 +93,7 @@
       border: 1px solid $grey-2;
       border-radius: 4px;
       display: block;
+      filter: var(--img-filter, none);
       margin: 0; // overrides _base.scss img bottom margin
       object-fit: cover;
       width: 100%;

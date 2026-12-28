@@ -32,7 +32,7 @@ sup.footnote-ref {
     &:hover {
       background-color: $highlight-color;
       border-color: $highlight-color;
-      color: $white;
+      color: var(--color-on-highlight);
       text-decoration: none;
     }
   }
