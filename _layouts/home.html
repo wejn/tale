@@ -4,26 +4,45 @@ layout: default
 
 <div class="catalogue">
   {% for post in paginator.posts %}
-    <a href="{{ post.url | prepend: site.baseurl }}" class="catalogue-item">
-      <div>
-        <time datetime="{{ post.date }}" class="catalogue-time">{{ post.date | date: "%Y-%m-%d" }}</time>
-        <h1 class="catalogue-title">{{ post.title }}</h1>
-        <div class="catalogue-line"></div>
+    {% assign post_url = post.url | relative_url %}
+    {% assign post_image = post.image.path | default: post.image %}
+    <article class="catalogue-item">
+      <div class="catalogue-content">
+        <div class="catalogue-meta">
+          <time datetime="{{ post.date }}" class="catalogue-time">{{ post.date | date: "%Y-%m-%d" }}</time>
+          {% if post.tags.size > 0 %}
+            <div class="tags-clouds catalogue-tags">
+              {% assign pt = post.tags | sort -%}
+              {% for tag in pt -%}
+                <a href="{{ '/tags/#' | append: tag | relative_url }}">{{ tag }}</a>
+              {% endfor -%}
+            </div>
+          {% endif %}
+        </div>
 
-        <p>{% if post.perex -%}{{ post.perex }}{% else -%}{{ post.content | strip_html | truncatewords: 30 }}{% endif -%}</p>
-
+        <a href="{{ post_url }}" class="catalogue-link">
+          <h1 class="catalogue-title">{{ post.title }}</h1>
+          <div class="catalogue-line"></div>
+          <p>{% if post.perex -%}{{ post.perex }}{% else -%}{{ post.content | strip_html | truncatewords: 30 }}{% endif -%}</p>
+        </a>
       </div>
-    </a>
+
+      {% if post_image %}
+        <a href="{{ post_url }}" class="catalogue-thumb" tabindex="-1" aria-hidden="true">
+          <img src="{{ post_image | relative_url }}" alt="" loading="lazy">
+        </a>
+      {% endif %}
+    </article>
   {% endfor %}
 </div>
 
 <div class="pagination">
   {% if paginator.previous_page %}
-    <a href="{{ paginator.previous_page_path | prepend: site.baseurl }}" class="left arrow">&#8592;</a>
+    <a href="{{ paginator.previous_page_path | relative_url }}" class="left arrow">&#8592;</a>
   {% endif %}
   {% if paginator.next_page %}
-    <a href="{{ paginator.next_page_path | prepend: site.baseurl }}" class="right arrow">&#8594;</a>
+    <a href="{{ paginator.next_page_path | relative_url }}" class="right arrow">&#8594;</a>
   {% endif %}
 
-  <span>{{ paginator.page }}</span>
+  <span>Page {{ paginator.page }} of {{ paginator.total_pages }}</span>
 </div>
